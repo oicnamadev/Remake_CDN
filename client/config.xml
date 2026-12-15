@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <config>
+    <!-- Only zh_cn UI assets actually exist on the real CDN (verified
+         against the real code_md5.dat/res_md5.dat) — see
+         docs/PROTOCOL_NOTES.md. Other languages: src/i18n/clientFiles.ts. -->
+    <LANGUAGE value="zh_cn" />
+    <REQUEST_PATH value="http://servidor.legendremake.com/" />
+    <CastleServicePath value='http://servidor.legendremake.com/messagebroker/amf' />
+    <OuterCityServicePath value='http://servidor.legendremake.com/messagebroker/amf' />
+    <FOWARDSITE siteName="Local" value="http://servidor.legendremake.com/" />
+    <SocktPath value="servidor.legendremake.com" SocketPort="5000" />
+    <TEMPLATE_PATH value="http://servidor.legendremake.com/xml/" />
+    <ResourcePath value="http://servidor.legendremake.com/cdn/" />
+    <Backup_ResourcePath value="http://servidor.legendremake.com/cdn/" />
+    <FACE_NUM value="20" />
+    <VERSION value="1.3.0" />
+    <SITES>
+      <NODE site='broas_0905'>
+        <CLIENT_LOGIN_PATH value="http://servidor.legendremake.com/legend_online/client/download.php" />
+        <CLIENT_LOGIN_NAME value="Legend Online (private)" />
+        <SITE value="http://servidor.legendremake.com/" />
+        <PAY value="http://servidor.legendremake.com/client/recarga" />
+        <SWITCHS></SWITCHS>
+        <RSAKey site="broas_0905"
+            PublicKeyModulus="AKq1X9Seyoy/8GlxPJH2jZ9jWMF5QJ9KCKTtv0D0/mCpLnl61B0uH5Ldyx83yiZm5E53u+JZ0onVlSCfR7kakBVEPE25WGx3jyF7TMMZYNy/2LQh6JvOq1msVsEAFCgysYJCcQdqIsxlEP6Thapba95eBXdlpPIIA2dJuWDBqKph"
+            publicExponent="AQAB"
+        />
+      </NODE>
+    </SITES>
+    <!-- Música de fundo (src/http/music.ts): só o Castelo tem, o resto fica mudo. -->
+    <musics root="http://servidor.legendremake.com/client/musica/" mp3="audio_legend">
+      <music key="battle" filename="WORLDBOSS,BOSS" />
+      <music key="castle" filename="audio_legend" />
+      <music key="outercity" filename="outercity" />
+      <music key="campaign_succeed" filename="campaign03" />
+      <music key="farm" filename="farm" />
+      <music key="vehicle" filename="bgm3001" />
+      <music key="space" filename="bgm_space" />
+      <music key="petland" filename="bgm_pet" />
+    </musics>
+  </config>
+</root>
