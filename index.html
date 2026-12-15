@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e0e10">
+<title>Legend Online</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #0e0e10 radial-gradient(ellipse 70% 55% at 50% -10%, rgba(217,180,108,.09), transparent 70%);
+    color: #eceaf0; font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
+    display: flex; align-items: center; justify-content: center; -webkit-font-smoothing: antialiased;
+    padding: 16px;
+  }
+  .card { width: 100%; max-width: 360px; background: #18181b; border: 1px solid #26262b; border-radius: 16px; padding: 34px 32px 28px; box-shadow: 0 24px 60px rgba(0,0,0,.45); animation: in .35s ease-out; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } }
+  .brand { display: flex; align-items: center; justify-content: center; color: #d9b46c; font-size: 10.5px; font-weight: 600; letter-spacing: .32em; margin-bottom: 26px; }
+  .brand i { width: 8px; height: 8px; margin-right: 13px; background: #d9b46c; transform: rotate(45deg); }
+  h1 { margin: 0; font-size: 21px; font-weight: 600; text-align: center; letter-spacing: .2px; }
+  .sub { margin: 6px 0 24px; text-align: center; color: #8e8b96; font-size: 13px; }
+  .seg { display: flex; padding: 3px; background: #111113; border: 1px solid #26262b; border-radius: 10px; margin-bottom: 18px; }
+  .seg button { flex: 1; font: inherit; font-size: 13px; padding: 7px 0; border: 0; border-radius: 7px; background: none; color: #8e8b96; cursor: pointer; transition: background .15s, color .15s; }
+  .seg button.on { background: #2a2a2f; color: #eceaf0; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  label { display: block; font-size: 12px; color: #8e8b96; margin: 14px 0 6px; }
+  input, select { width: 100%; height: 42px; padding: 0 13px; border-radius: 10px; border: 1px solid #2a2a30; background: #111113; color: #eceaf0; font: inherit; font-size: 14px; outline: none; transition: border-color .15s, box-shadow .15s; }
+  input:focus, select:focus { border-color: #d9b46c; box-shadow: 0 0 0 3px rgba(217,180,108,.14); }
+  .go { position: relative; width: 100%; height: 44px; margin-top: 22px; border: 0; border-radius: 10px; background: #d9b46c; color: #1c160c; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .15s; }
+  .go:hover { background: #e3c283; }
+  .go:disabled { cursor: default; background: #b39561; }
+  .go.busy { color: transparent; }
+  .go.busy::after { content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid rgba(28,22,12,.25); border-top-color: #1c160c; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pw { position: relative; }
+  .pw input { padding-right: 46px; }
+  .eye { position: absolute; right: 4px; top: 4px; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: #8e8b96; cursor: pointer; display: grid; place-items: center; }
+  .eye:hover, .eye:focus-visible { color: #eceaf0; background: #1c1c20; outline: none; }
+  .eye svg { width: 20px; height: 20px; }
+  .eye .slash { display: none; }
+  .eye[aria-pressed="false"] .slash { display: block; }
+  .link { display: block; margin: 14px auto 0; padding: 4px 8px; border: 0; background: none; color: #8e8b96; font: inherit; font-size: 13px; cursor: pointer; }
+  .link:hover { color: #eceaf0; }
+  .err { color: #eb6b6b; font-size: 13px; min-height: 18px; margin-top: 14px; text-align: center; white-space: pre-line; overflow-wrap: anywhere; }
+  .hint { color: #6f6c77; font-size: 12px; margin-top: 4px; text-align: center; }
+  .avatar { width: 58px; height: 58px; margin: 0 auto 14px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(217,180,108,.1); border: 1px solid rgba(217,180,108,.35); color: #d9b46c; font-size: 23px; font-weight: 600; text-transform: uppercase; }
+  .who { text-align: center; font-size: 18px; font-weight: 600; }
+  .hidden { display: none; }
+  @media (pointer: coarse) { input { font-size: 16px; } } /* 16px: o Safari do iPhone não dá zoom ao focar */
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand"><i></i>LEGEND ONLINE</div>
+
+  <div id="resume" class="hidden">
+    <div class="avatar" id="avatar"></div>
+    <div class="who" id="who"></div>
+    <div class="sub" style="margin-bottom:0">Conta salva neste navegador</div>
+    <button class="go" id="resumeBtn">Jogar</button>
+    <button class="link" id="switchBtn">Usar outra conta</button>
+    <div class="err" id="resumeErr"></div>
+  </div>
+
+  <form id="form" autocomplete="on">
+    <h1 id="title">Bem-vindo</h1>
+    <div class="sub" id="subtitle">Entre com a sua conta para jogar</div>
+    <div class="seg">
+      <button type="button" id="tabLogin" class="on">Entrar</button>
+      <button type="button" id="tabRegister">Criar conta</button>
+    </div>
+    <label for="u" id="uLabel">Usuário ou email</label>
+    <input id="u" name="username" maxlength="254" autocomplete="username" autofocus>
+    <label for="p">Senha</label>
+    <div class="pw">
+      <input id="p" name="password" type="password" maxlength="128" autocomplete="current-password">
+      <button type="button" class="eye" id="eye" aria-pressed="false" aria-label="Mostrar senha" title="Mostrar senha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><line class="slash" x1="4" y1="20" x2="20" y2="4"/></svg>
+      </button>
+    </div>
+    <div id="codeRow" class="hidden">
+      <label for="c">Código do aplicativo autenticador</label>
+      <input id="c" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="20" placeholder="000000">
+      <div class="hint" style="text-align:left">Ou um dos códigos de recuperação (ABCD-EFGH-JKLM).</div>
+    </div>
+    <div id="confirmRow" class="hidden">
+      <label for="p2">Repita a senha</label>
+      <input id="p2" type="password" maxlength="128" autocomplete="new-password">
+      <label for="lang">Idioma do jogo / Oyun dili / Idioma del juego</label>
+      <select id="lang"><option value="pt">Português</option><option value="tr">Türkçe</option><option value="es">Español</option></select>
+    </div>
+    <button class="go" id="submit" type="submit">Entrar</button>
+    <div class="err" id="err"></div>
+    <div class="hint" id="hint" style="display:none">Depois de criar a conta, você escolhe o seu personagem.</div>
+  </form>
+</div>
+<script>
+(function () {
+  var KEY = "legend.account";
+  var TARGET = "web";
+  var mode = "login";
+  // Conta com verificação em duas etapas: o servidor pediu o código (twoFactor).
+  var needCode = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var params = {};
+  location.search.replace(/^\?/, "").split("&").forEach(function (kv) {
+    var i = kv.indexOf("=");
+    if (i > 0) params[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1));
+  });
+
+  function saved() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function save(v) { try { if (v) localStorage.setItem(KEY, JSON.stringify(v)); else localStorage.removeItem(KEY); } catch (e) {} }
+
+  function setMode(m) {
+    mode = m;
+    $("tabLogin").className = m === "login" ? "on" : "";
+    $("tabRegister").className = m === "register" ? "on" : "";
+    $("confirmRow").className = m === "register" ? "" : "hidden";
+    $("submit").textContent = m === "register" ? "Criar conta" : "Entrar";
+    $("title").textContent = m === "register" ? "Criar conta" : "Bem-vindo";
+    $("subtitle").textContent = m === "register" ? "Escolha um usuário e uma senha" : "Entre com a sua conta para jogar";
+    $("hint").style.display = m === "register" ? "block" : "none";
+    $("p").setAttribute("autocomplete", m === "register" ? "new-password" : "current-password");
+    $("uLabel").textContent = m === "register" ? "Usuário" : "Usuário ou email";
+    $("u").setAttribute("maxlength", m === "register" ? "20" : "254");
+    $("err").textContent = "";
+    askCode(false);
+  }
+  function askCode(on) {
+    needCode = on;
+    $("codeRow").className = on ? "" : "hidden";
+    if (!on) $("c").value = "";
+    if (mode === "login") $("submit").textContent = on ? "Confirmar" : "Entrar";
+  }
+  // Outro usuário ou senha: o código pedido era da conta anterior.
+  $("u").oninput = $("p").oninput = function () { if (needCode) askCode(false); };
+  // Mostrar a senha (relato da staff, 01/11 e 14/10: a senha não entrava e o jogador não via o que digitou).
+  $("eye").onclick = function () {
+    var show = $("p").type === "password";
+    $("p").type = show ? "text" : "password";
+    $("p2").type = show ? "text" : "password";
+    this.setAttribute("aria-pressed", show ? "true" : "false");
+    this.setAttribute("aria-label", show ? "Esconder senha" : "Mostrar senha");
+    this.title = show ? "Esconder senha" : "Mostrar senha";
+    $("p").focus();
+  };
+  $("tabLogin").onclick = function () { setMode("login"); };
+  $("tabRegister").onclick = function () { setMode("register"); };
+
+  function busy(btn, on) { btn.disabled = on; btn.className = on ? "go busy" : "go"; }
+
+  function call(action, body, done) {
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "/launcher/api/" + action);
+    xhr.setRequestHeader("Content-Type", "application/json");
+    xhr.onload = function () {
+      var r;
+      try { r = JSON.parse(xhr.responseText); } catch (e) { r = { ok: false, error: "Resposta inválida do servidor." }; }
+      done(r);
+    };
+    xhr.onerror = function () { done({ ok: false, error: "Não foi possível falar com o servidor." }); };
+    body.target = TARGET;
+    xhr.send(JSON.stringify(body));
+  }
+
+  function enter(r, username) {
+    save({ username: r.username || username, ticket: r.ticket });
+    location.href = r.url;
+  }
+
+  function showForm(error) {
+    $("resume").className = "hidden";
+    $("form").className = "";
+    $("err").textContent = error || "";
+    $("u").focus();
+  }
+
+  $("form").onsubmit = function (e) {
+    e.preventDefault();
+    var username = $("u").value.trim(), password = $("p").value;
+    if (!username || !password) { $("err").textContent = "Preencha o login e a senha."; return; }
+    if (mode === "register" && password !== $("p2").value) { $("err").textContent = "As senhas não são iguais."; return; }
+    busy($("submit"), true);
+    $("err").textContent = "";
+    var body = { username: username, password: password };
+    if (mode === "register") body.language = $("lang").value;
+    if (mode === "login") {
+      body.twoFactor = true;
+      if (needCode) {
+        body.code = $("c").value.trim();
+        if (!body.code) { busy($("submit"), false); $("err").textContent = "Digite o código do aplicativo."; $("c").focus(); return; }
+      }
+    }
+    call(mode, body, function (r) {
+      if (r.ok) return enter(r, username);
+      busy($("submit"), false);
+      $("err").textContent = r.error;
+      if (r.twoFactor) {
+        askCode(true);
+        $("c").value = "";
+        $("c").focus();
+      }
+    });
+  };
+
+  if (params.logout === "1") {
+    save(null);
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  }
+
+  var s = saved();
+  if (s && s.username && s.ticket) {
+    $("resume").className = "";
+    $("form").className = "hidden";
+    $("who").textContent = s.username;
+    $("avatar").textContent = s.username.charAt(0);
+    var resume = function () {
+      busy($("resumeBtn"), true);
+      $("resumeErr").textContent = "";
+      call("resume", { username: s.username, ticket: s.ticket }, function (r) {
+        if (r.ok) return enter(r, s.username);
+        busy($("resumeBtn"), false);
+        if (r.error && r.error.indexOf("Sessão") === 0) {
+          // Ticket vencido: volta pro formulário com o usuário preenchido.
+          save(null);
+          showForm(r.error);
+          $("u").value = s.username;
+          $("p").focus();
+        } else {
+          $("resumeErr").textContent = r.error;
+        }
+      });
+    };
+    $("resumeBtn").onclick = resume;
+    $("switchBtn").onclick = function () { save(null); showForm(""); };
+    if (params.auto === "1") resume();
+  }
+})();
+</script>
+</body>
+</html>
